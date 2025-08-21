@@ -1,0 +1,197 @@
+{
+  "task": "extract_coding_rules",
+  "pr_meta": {
+    "number": 2,
+    "title": "refactor get function",
+    "url": "https://github.com/devinlife/space-tools/pull/2",
+    "state": "open",
+    "author": "devinlife",
+    "created_at": "2025-08-15T06:00:18+00:00",
+    "merged_at": null,
+    "labels": [],
+    "review_states": [
+      "COMMENTED"
+    ]
+  },
+  "context": {
+    "repo": "devinlife/space-tools",
+    "languages": [
+      "python"
+    ]
+  },
+  "dialogue": [
+    {
+      "ts": "2025-08-15T06:00:18+00:00",
+      "type": "pr_open",
+      "author": "devinlife",
+      "role": "author",
+      "text": "refactor get function\n\nrefactor get function",
+      "id": "pr-2-opening"
+    },
+    {
+      "ts": "2025-08-21T13:54:19+00:00",
+      "type": "review",
+      "state": "COMMENTED",
+      "author": "devinlife",
+      "role": "author",
+      "text": "",
+      "url": "https://github.com/devinlife/space-tools/pull/2#pullrequestreview-3140806886",
+      "id": 3140806886
+    },
+    {
+      "ts": "2025-08-21T13:54:30+00:00",
+      "type": "review",
+      "state": "COMMENTED",
+      "author": "devinlife",
+      "role": "author",
+      "text": "",
+      "url": "https://github.com/devinlife/space-tools/pull/2#pullrequestreview-3140807884",
+      "id": 3140807884
+    }
+  ],
+  "review_threads": [
+    {
+      "path": "src/space_tools/cli/release.py",
+      "root_id": 2291148501,
+      "is_resolved": null,
+      "messages": [
+        {
+          "ts": "2025-08-21T13:54:14+00:00",
+          "type": "review_comment",
+          "author": "devinlife",
+          "role": "author",
+          "text": "이거 괜찮나요?",
+          "url": "https://github.com/devinlife/space-tools/pull/2#discussion_r2291148501",
+          "id": 2291148501,
+          "in_reply_to_id": null,
+          "path": "src/space_tools/cli/release.py",
+          "diff_hunk": "@@ -51,20 +51,34 @@ async def list_by_chipset_vendor(project_name: str, chipset_vendor_name: str, ct\n \n @app.command()\n @partial(syncify, raise_sync_error=False)\n-async def get(project_name: str, chipset_vendor_name: str, version: int, ctx: typer.Context):\n+async def get(project_name: str, chipset_vendor_name: str, version: int = None, ctx: typer.Context = None) -> None:\n     \"\"\"\n     Get a specific release version for a project and chipset vendor.\n+    If version is not provided, list all release versions for the project and chipset vendor.\n     \"\"\"\n+    if ctx is None:\n+        typer.echo(\"Error: Context is required.\")\n+        return",
+          "original_commit_id": "0a3ec1ab050624682ea5cbdaad3cd31518b037a4",
+          "original_position": 12,
+          "position": 12
+        },
+        {
+          "ts": "2025-08-21T13:54:30+00:00",
+          "type": "review_comment",
+          "author": "devinlife",
+          "role": "author",
+          "text": "네 좋아요. 걱정마세요.",
+          "url": "https://github.com/devinlife/space-tools/pull/2#discussion_r2291149279",
+          "id": 2291149279,
+          "in_reply_to_id": 2291148501,
+          "path": "src/space_tools/cli/release.py",
+          "diff_hunk": "@@ -51,20 +51,34 @@ async def list_by_chipset_vendor(project_name: str, chipset_vendor_name: str, ct\n \n @app.command()\n @partial(syncify, raise_sync_error=False)\n-async def get(project_name: str, chipset_vendor_name: str, version: int, ctx: typer.Context):\n+async def get(project_name: str, chipset_vendor_name: str, version: int = None, ctx: typer.Context = None) -> None:\n     \"\"\"\n     Get a specific release version for a project and chipset vendor.\n+    If version is not provided, list all release versions for the project and chipset vendor.\n     \"\"\"\n+    if ctx is None:\n+        typer.echo(\"Error: Context is required.\")\n+        return",
+          "original_commit_id": "0a3ec1ab050624682ea5cbdaad3cd31518b037a4",
+          "original_position": 12,
+          "position": 12
+        }
+      ]
+    }
+  ],
+  "review_threads_flat": [
+    {
+      "thread_id": 2291148501,
+      "diff_hunk": "@@ -51,20 +51,34 @@ async def list_by_chipset_vendor(project_name: str, chipset_vendor_name: str, ct\n \n @app.command()\n @partial(syncify, raise_sync_error=False)\n-async def get(project_name: str, chipset_vendor_name: str, version: int, ctx: typer.Context):\n+async def get(project_name: str, chipset_vendor_name: str, version: int = None, ctx: typer.Context = None) -> None:\n     \"\"\"\n     Get a specific release version for a project and chipset vendor.\n+    If version is not provided, list all release versions for the project and chipset vendor.\n     \"\"\"\n+    if ctx is None:\n+        typer.echo(\"Error: Context is required.\")\n+        return",
+      "path": "src/space_tools/cli/release.py",
+      "conversation": [
+        {
+          "ts": "2025-08-21T13:54:14+00:00",
+          "author": "devinlife",
+          "text": "이거 괜찮나요?",
+          "turn_index": 0,
+          "in_reply_to_id": null
+        },
+        {
+          "ts": "2025-08-21T13:54:30+00:00",
+          "author": "devinlife",
+          "text": "네 좋아요. 걱정마세요.",
+          "turn_index": 1,
+          "in_reply_to_id": 2291148501
+        }
+      ]
+    }
+  ],
+  "diffs": [
+    {
+      "path": "src/space_tools/cli/release.py",
+      "summary": "status=modified; changes=28; additions=21; deletions=7",
+      "hunks": [
+        {
+          "header": "@@ -51,20 +51,34 @@ async def list_by_chipset_vendor(project_name: str, chipset_vendor_name: str, ct",
+          "lines": [
+            " ",
+            " @app.command()",
+            " @partial(syncify, raise_sync_error=False)",
+            "-async def get(project_name: str, chipset_vendor_name: str, version: int, ctx: typer.Context):",
+            "+async def get(project_name: str, chipset_vendor_name: str, version: int = None, ctx: typer.Context = None) -> None:",
+            "     \"\"\"",
+            "     Get a specific release version for a project and chipset vendor.",
+            "+    If version is not provided, list all release versions for the project and chipset vendor.",
+            "     \"\"\"",
+            "+    if ctx is None:",
+            "+        typer.echo(\"Error: Context is required.\")",
+            "+        return",
+            "+",
+            "     container = ctx.obj[\"container\"]",
+            "     release_service: ReleaseService = container.release_service()",
+            "+",
+            "     try:",
+            "-        release_version = await release_service.get_release_version(project_name, chipset_vendor_name, version)",
+            "-        if release_version:",
+            "-            typer.echo(release_version)",
+            "+        if version is None:",
+            "+            versions = await release_service.list_release_versions_by_chipset_vendor(project_name, chipset_vendor_name)",
+            "+            if versions:",
+            "+                for v in versions:",
+            "+                    typer.echo(v)",
+            "+            else:",
+            "+                typer.echo(f\"No releases found for project '{project_name}' with chipset vendor '{chipset_vendor_name}'.\")",
+            "         else:",
+            "-            typer.echo(",
+            "-                f\"Release version {version} not found for project '{project_name}' and chipset vendor '{chipset_vendor_name}'.\"",
+            "-            )",
+            "+            release_version = await release_service.get_release_version(project_name, chipset_vendor_name, version)",
+            "+            if release_version:",
+            "+                typer.echo(release_version)",
+            "+            else:",
+            "+                typer.echo(",
+            "+                    f\"Release version {version} not found for project '{project_name}' and chipset vendor '{chipset_vendor_name}'.\"",
+            "+                )",
+            "     except Exception as e:",
+            "         typer.echo(f\"Error: {e}\")"
+          ],
+          "before_excerpt": "async def get(project_name: str, chipset_vendor_name: str, version: int, ctx: typer.Context):\n        release_version = await release_service.get_release_version(project_name, chipset_vendor_name, version)\n        if release_version:\n            typer.echo(release_version)\n            typer.echo(\n                f\"Release version {version} not found for project '{project_name}' and chipset vendor '{chipset_vendor_name}'.\"\n            )",
+          "after_excerpt": "async def get(project_name: str, chipset_vendor_name: str, version: int = None, ctx: typer.Context = None) -> None:\n    If version is not provided, list all release versions for the project and chipset vendor.\n    if ctx is None:\n        typer.echo(\"Error: Context is required.\")\n        return\n\n\n        if version is None:\n            versions = await release_service.list_release_versions_by_chipset_vendor(project_name, chipset_vendor_name)\n            if versions:"
+        }
+      ]
+    }
+  ],
+  "output_schema": {
+    "rules": [
+      {
+        "rule_id": "example.rule_id",
+        "title": "Example rule title",
+        "category": "imports|naming|formatting|typing|tests|docs|security|performance",
+        "description": "Describe the rule in one or two sentences.",
+        "scope": [
+          "python"
+        ],
+        "examples": {
+          "bad": [
+            "..."
+          ],
+          "good": [
+            "..."
+          ]
+        },
+        "source_messages": [
+          "<message_id_1>",
+          "<message_id_2>"
+        ],
+        "confidence": "high|medium|low",
+        "severity": "style|warning|error"
+      }
+    ],
+    "merge_strategy": "deduplicate_by_title_and_category"
+  }
+}
